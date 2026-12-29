@@ -32,8 +32,10 @@ def _set_default_labels_path(widget, source_image):
 
 
 def _on_create_labels_init(widget):
-    """Ensure changes to the source image change the default labels path."""
+    """Set the default labels path and update it when the image changes."""
     widget.source_image.changed.connect(_set_default_labels_path(widget))
+    if widget.source_image.value is not None:
+        _set_default_labels_path(widget, widget.source_image.value)
 
 
 def create_ts_meta(labels_file: pathlib.Path, metadata):
@@ -132,7 +134,7 @@ def create_labels(
     source_image : Image layer
         The image that we are segmenting.
     labels_file : pathlib.Path
-        The path to the zarr file to be created.
+        The path to the zarr file to be created or loaded if it already exists.
     chunks : str, optional
         A string that can be evaluated as a tuple of ints specifying the chunk
         size for the zarr file. If empty, they will be (128, 128) along the
