@@ -19,6 +19,7 @@ def test_create_labels(rgb):
             name='img',
             scale=[4, 1, 1],
             translate=[1000, -1000, -2000],
+            units=['s', 'um', 'um'],
             )
     create_labels_ = create_labels()  # instance from magic_factory
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -26,6 +27,7 @@ def test_create_labels(rgb):
         arr, meta, layer_type = create_labels_(image, pth, str((1, 128, 128)))
         # note that arr.shape is an array if arr is tensorstore.Array
         assert tuple(arr.shape) == source_shp
+        assert 'units' in meta
         for key, val in meta.items():
             assert_array_equal(getattr(image, key), val)
         assert layer_type == 'labels'
@@ -58,6 +60,7 @@ def test_open_tensorstore():
             name='img',
             scale=[4, 1, 1],
             translate=[1000, -1000, -2000],
+            units=['s', 'um', 'um'],
             )
     create_labels_ = create_labels()  # instance from magic_factory
     with tempfile.TemporaryDirectory() as tmpdir:
@@ -70,6 +73,7 @@ def test_open_tensorstore():
         for key, val in meta.items():
             assert_array_equal(getattr(image, key), val)
         assert layer_type == 'labels'
+        assert 'units' in meta
         assert pth.exists()
         assert len(list(pth.iterdir())) == 2  # .zarray/zarr.json, .naparimeta.yml
         arr[:4, :64, :64] = 2  # touch 4 chunks along axis 0
