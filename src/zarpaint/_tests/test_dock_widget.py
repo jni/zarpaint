@@ -39,6 +39,16 @@ def test_create_labels(rgb):
             assert len(os.listdir(os.path.join(pth, 'c'))) == 4
 
 
+def test_default_labels_path_image_already_open(make_napari_viewer, tmp_path):
+    image_path = tmp_path / 'image.npy'
+    np.save(image_path, np.zeros((10, 10)))
+    viewer = make_napari_viewer()
+    viewer.open(image_path, plugin='napari')
+    widget = create_labels()
+    viewer.window.add_dock_widget(widget)
+    assert widget.labels_file.value == tmp_path / 'image.labels.zarr'
+
+
 def test_dims_sorter(make_napari_viewer):
     viewer = make_napari_viewer(strict_qt=False)
     ndim = 5

@@ -12,7 +12,7 @@ contributions:
     title: Reorder Dimensions…
     python_name: zarpaint:DimsSorter
   - id: zarpaint.create_labels
-    title: Create Labels Layer…
+    title: Create/load Labels Layer…
     python_name: zarpaint:create_labels
   - id: zarpaint.watershed_split
     title: Split With Watershed…
@@ -37,7 +37,7 @@ contributions:
   - command: zarpaint.DimsSorter
     display_name: Reorder Dims
   - command: zarpaint.create_labels
-    display_name: Create Labels Layer
+    display_name: Create/load Labels Layer
   - command: zarpaint.watershed_split
     display_name: Split With Watershed
   - command: zarpaint.copy_data
