@@ -165,6 +165,7 @@ def create_labels(
     layer_metadata = {
             'scale': source_image.scale,
             'translate': source_image.translate,
+            'units': [str(unit) for unit in source_image.units],
             }
     create_ts_meta(labels_file, layer_metadata)
     return layer_data, layer_metadata, layer_type

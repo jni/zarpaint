@@ -29,7 +29,7 @@ classifiers = [
 requires-python = ">=3.10"
 dependencies = [
     "magicgui",
-    "napari>=0.4.19",
+    "napari>=0.5.0",
     "numpy",
     "pyyaml",
     "qtpy",
